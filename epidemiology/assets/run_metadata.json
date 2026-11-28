@@ -1,0 +1,19 @@
+{
+  "title": "Malaria intervention prioritisation under budget constraints",
+  "data_scope": "2022 PNLP reported regional rates + standardised hypothetical cohorts; Littoral midpoint proxy",
+  "budget_planning_usd": 350000.0,
+  "minimum_regional_reach": 0.1,
+  "cohort_per_region": 100000,
+  "child_share_assumption": 0.13,
+  "seed": 20261128,
+  "n_draws": 4000,
+  "itn_headroom": 0.5,
+  "smc_headroom": 0.5,
+  "fixed_policy_psa": true,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "limitations": "Illustrative economic resource budget, not national forecast, causal evaluation or policy recommendation. No DALYs, deaths, or financial savings estimates."
+}

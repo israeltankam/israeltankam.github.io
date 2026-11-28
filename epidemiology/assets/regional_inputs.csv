@@ -1,0 +1,11 @@
+region,reported_rate_per_1000,smc_eligible,rate_status,population,population_status,season_share,source
+Far North,119.9,True,observed PNLP 2022,100000,standardised hypothetical cohort,0.49,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+North,137.8,True,observed PNLP 2022,100000,standardised hypothetical cohort,0.49,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+Adamawa,140.5,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+North West,104.6,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+West,100.9,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+South West,111.3,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+Centre,127.3,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+East,196.1,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+South,106.2,False,observed PNLP 2022,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
+Littoral,75.0,False,scenario midpoint; exact rate absent,100000,standardised hypothetical cohort,0.0,https://pnlpcameroun.cm/wp-content/uploads/2025/12/Cameroun_Paludisme-PSNLP-2024-2028.pdf
