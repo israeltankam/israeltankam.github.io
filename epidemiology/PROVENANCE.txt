@@ -1,3 +1,0 @@
-Original executed notebook: byte-for-byte archived. SHA-256: 21cb8bbca554cea344e2ab55b8612b7805eee74f8256021c512c38b03ed51904
-Source code notebook: outputs and execution counts removed; code cells unchanged.
-All seasonality PNGs are supplied originals except bayes-traces.png, extracted from original notebook. Interactive figures use original saved Plotly figure data and layout, with responsive presentation.
