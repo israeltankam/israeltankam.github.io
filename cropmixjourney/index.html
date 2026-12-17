@@ -1,1 +1,81 @@
-
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropMix | A research journey by Israël Tankam Chedjou</title>
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2)}*{box-sizing:border-box}
+body{margin:0;background:#f6f9f5;color:#143c33;font:17px/1.65 Inter,Arial,sans-serif}
+.wrap{width:min(1120px,90%);margin:auto}header{background:#073c31;color:white}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,footer{padding:24px 0;font-size:14px}nav{border-bottom:1px solid #ffffff35}
+a{color:#006950;font-weight:650;text-underline-offset:5px;text-decoration-thickness:1px}nav a,header a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #e3a32f;outline-offset:4px}
+.hero,article{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:7%;padding:68px 0}
+h1,h2,h3,p{margin:0 0 18px}h1,h2,h3{line-height:1.13;letter-spacing:-.043em}h1{font-size:clamp(64px,8vw,108px);letter-spacing:-.075em}h1 span{color:#b8e889}
+h2{font-size:clamp(30px,3vw,42px)}h3{font-size:23px}
+.hero p{color:#d5e9df;font-size:19px;max-width:49ch}.hero h2{font-size:clamp(26px,2.4vw,36px);font-weight:550}
+small,time{display:block;color:#21765a;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-bottom:16px}
+header small{color:#c3e6ba}.cta,button{display:inline-block;padding:12px 19px;border:0;border-radius:8px;font:650 14px Inter,Arial;cursor:pointer;background:#b8e889;color:#0c392e}
+.cta{margin-top:12px}.cta:hover,button:hover{background:#d7f3b2;text-decoration:none}
+figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto}#field{max-width:370px;margin:auto}figcaption,.note{font-size:14px;line-height:1.55;color:#46665e}header figcaption{text-align:center;color:#e3f2ea}
+.controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:15px 0}button{background:#ffffff12;color:white;border:1px solid #ffffff55;padding:9px 13px}button[aria-pressed=true],button:hover{color:#073c31;background:#b8e889}
+article{border-bottom:1px solid #ccdcd3;position:relative;padding-left:40px}
+main{position:relative}main:before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:#a4cbb5}
+article:before{content:'';position:absolute;left:0;top:75px;width:13px;height:13px;border-radius:50%;background:#167054;box-shadow:0 0 0 5px #daebdf}
+aside,main figure{padding:28px;background:white;border:1px solid #d5e5db;border-radius:15px}
+aside p:last-child{margin:0}aside h3{color:#17674e}hr{border:none;border-top:1px solid #dde7df;margin:22px 0}
+.links{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:15px}.links a:after,aside a:after{content:' ↗'}
+input{width:100%;accent-color:#147050}output{font-weight:700}#strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:22px 0}i{height:30px;background:#167055;border-radius:12px 2px}
+#strip i.alt{background:#c2953e;border-radius:2px 12px}
+#chart{margin:14px 0}footer{padding:36px 0}.legend{font-size:13px;display:grid;gap:4px;margin-bottom:15px}.legend b{float:right}
+@media(max-width:780px){.hero,article{grid-template-columns:1fr;gap:28px;padding-block:42px}article{padding-left:26px}article:before{top:46px}aside,main figure{padding:18px}nav{gap:7px}body{font-size:16px}#field{max-width:310px}}
+</style>
+<header id="top"><div class="wrap"><nav><a href="/">Israël Tankam Chedjou, PhD</a><a href="/epidemiology/">Epidemiology &amp; Health Analytics ↗</a></nav>
+<div class="hero"><div><small>A research journey · 2023 to 2026</small><h1>Crop<span>Mix</span></h1>
+<h2>How much of each cultivar should we plant? And where?</h2>
+<p>Imagine a field of 100 cassava plants. Half belong to a susceptible variety and half to a resistant one. Would you expect the same epidemic if I rearranged the plants?</p>
+<a class="cta" href="#start">Follow the journey ↓</a>　<a href="#spatial">See the simulations</a></div>
+<figure><canvas id="field" width="800" height="800" role="img" aria-label="Cassava planting pattern"></canvas>
+<div class="controls"><button aria-pressed="true">Checkerboard</button><button>Random</button><button>Half split</button></div>
+<figcaption>50 susceptible plants in gold · 50 resistant plants in green</figcaption></figure></div></div></header>
+<main class="wrap">
+<article id="start"><div><time>2023 · The first demo</time><h2>How much resistance can a farmer afford?</h2>
+<p>A farmer may prefer a susceptible variety for its yield or the quality of its roots. Planting a resistant variety alongside it could reduce disease. How much land should the farmer devote to each?</p>
+<p>I built the first CropMix demo to explore that question. The mean field model follows the epidemic across the crop as a whole. Each variety enters the model through its share of the field.</p>
+<div class="links"><a href="https://mixture-simulator.streamlit.app/">Try the original demo</a></div></div>
+<figure><h3>Choose a mixture</h3><label for="mix">Resistant plants out of 100</label><div id="strip" aria-hidden="true"></div><input id="mix" type="range" min="0" max="100" value="35"><output for="mix" id="counts"></output><figcaption>Each leaf represents five plants. The slider changes the proportions in this illustration.</figcaption></figure></article>
+<article><div><time>18 September 2025 · PLOS Computational Biology</time><h2>Two cassava diseases gave us different answers</h2>
+<p>With Ruairí Donnelly and Christopher Gilligan, I studied cassava mosaic disease and cassava brown streak disease. Whiteflies transmit the viruses responsible for both diseases. The extent to which a resistant variety protected its neighbours varied considerably between the two case studies.</p>
+<p>Our paper introduced CropMix and examined the consequences for root yield, including the effect of removing diseased plants.</p>
+<div class="links"><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012842">Read our CropMix paper</a></div></div>
+<aside><small>Findings from the model</small><h3>Cassava mosaic disease</h3><p>Transmission was sufficiently efficient for susceptible plants to remain vulnerable even in mixtures with resistant plants.</p><hr><h3>Cassava brown streak disease</h3><p>At moderate whitefly densities, resistant plants could protect susceptible plants and improve the total yield of the mixture.</p></aside></article>
+<article><div><time>October to December 2025 · EpiPvr</time><h2>Where did the transmission estimates come from?</h2>
+<p>Much of the answer lay in published experiments. Researchers had recorded how often plants became infected after whiteflies fed for different lengths of time.</p>
+<p>In a complementary study led by Ruairí Donnelly, we used these observations to estimate how readily whiteflies acquire a virus, transmit it to a plant and lose the ability to transmit it. Those estimates informed the cassava examples in CropMix.</p>
+<div class="links"><a href="https://cran.r-project.org/web/packages/EpiPvr/index.html">EpiPvr on CRAN</a><a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70219">Read the methods paper</a></div></div>
+<aside><small>Methods in Ecology and Evolution</small><h3>Plant pathogen profiling with the EpiPvr package</h3><p>Ruairí Donnelly, Israël Tankam Chedjou and Christopher Aidan Gilligan</p><p class="note">Published online on 23 December 2025 and in the March 2026 issue.</p><hr><p>Ruairí developed the R package EpiPvr. It connects the estimates from laboratory studies to the probability that a virus introduction will lead to an outbreak.</p></aside></article>
+<article><div><time>December 2025 and February 2026 · Outreach</time><h2>What does this mean for a cassava grower?</h2><p>A grower choosing planting material has two concerns. How likely is an outbreak? If one occurs, how much of the harvest can the grower expect to keep?</p><p>These two articles bring the studies together and explain why the answers depend on the virus, the whiteflies and the varieties grown.</p></div>
+<aside><small>14 December 2025</small><h3><a href="https://www.plantsci.cam.ac.uk/news/managing-cassava-viral-epidemics-linking-insect-transmission-and-epidemic-risk">University of Cambridge</a></h3><p>How insect transmission affects the risk of a cassava epidemic.</p><hr><small>21 February 2026</small><h3><a href="https://methodsblog.com/2026/02/21/managing-plant-viral-epidemics-linking-insect-transmission-and-epidemic-risk/">Methods Blog</a></h3><p>Ruairí Donnelly, Alison Scott-Brown and I explain how the two tools can inform disease management.</p></aside></article>
+<article><div><time>2026 · The Cropmix Python package</time><h2>Where should each plant go?</h2><p>Go back to the three fields at the top of this page. In a checkerboard, every plant has a different variety immediately above, below and beside it. Divide the field in two and only the plants along the boundary have a direct neighbour of the other variety.</p>
+<p>I developed the Cropmix Python package to study how these differences affect epidemics. Each plant has a location. The model tracks where vectors move and how infection spreads through the field over time.</p>
+<div class="links"><a href="https://pypi.org/project/cropmix/">Cropmix on PyPI</a><a href="https://israeltankam.github.io/cropmix/">Documentation</a></div></div>
+<figure><h3>Who grows next to whom?</h3><canvas id="pair" width="800" height="400" role="img" aria-label="Checkerboard and half split fields side by side"></canvas><div class="row"><strong>180 of 180</strong><strong>10 of 180</strong></div><figcaption>Pairs of neighbouring plants of different varieties in the checkerboard and the half split. Each horizontal or vertical pair counts once.</figcaption></figure></article>
+<article id="spatial"><div><time>December 2026 · Spatial simulator</time><h2>Does the arrangement change the epidemic?</h2><p>You can now draw a field, arrange the varieties yourself and follow the epidemic plant by plant. I suggest starting with the three layouts above. Keep the proportions fixed and change the distance whiteflies tend to travel.</p>
+<p>The chart shows five runs per layout from the simulator’s opening example. With so few runs, chance can account for part of the difference. Try another seed and see how much the curves change.</p>
+<a class="cta" href="https://israeltankam.github.io/cropmix-simulator/">Open the spatial simulator ↗</a></div>
+<figure><h3>Infectious plants (%)</h3><canvas id="chart" width="840" height="480" role="img" aria-label="Mean infectious fraction over 300 days"></canvas><div class="legend"></div><figcaption>Illustrative Cropmix simulations over 300 days. Each field starts with five infectious plants and five vectors per plant. Dispersal scale 0.20 m. Master seed 20260824.</figcaption></figure></article></main>
+<footer class="wrap"><a href="/">← Israël Tankam Chedjou</a><a href="#top">Back to the fields ↑</a></footer>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id),keys=Object.keys(curves),buttons=[...document.querySelectorAll('button')];
+function plot(c,k,x,w,dark){
+const s=w/10;
+maps[k].forEach((v,i)=>{
+c.save();c.translate(x+s*(i%10+.5),s*(Math.floor(i/10)+.5));c.rotate(Math.sin(i*8)*.35);
+for(let j=-3;j<=3;j++){c.save();c.rotate(j*.76);let r=s*(.47-.019*Math.abs(j));c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-r*.31,-r*.36,-r*.16,-r*.71,0,-r);c.bezierCurveTo(r*.16,-r*.71,r*.31,-r*.36,0,0);c.fillStyle=v?(dark?'#a6df88':'#14745d'):(dark?'#f4c578':'#b37b24');c.fill();c.restore()}c.restore()})}
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));const f=el('field'),c=f.getContext('2d');c.clearRect(0,0,800,800);plot(c,keys[i],0,800,true);f.setAttribute('aria-label',b.textContent+' planting pattern, 50 plants of each cultivar')});buttons[0].click();
+[0,2].forEach((i,j)=>plot(el('pair').getContext('2d'),keys[i],j*430,370,false));
+const slider=el('mix');slider.step=5;slider.oninput=()=>{let n=+slider.value;el('strip').innerHTML='<i></i>'.repeat(n/5)+'<i class="alt"></i>'.repeat(20-n/5);el('counts').textContent=n+' resistant · '+(100-n)+' susceptible'};slider.oninput();
+const ctx=el('chart').getContext('2d');ctx.font='25px Inter, sans-serif';ctx.fillStyle='#455f55';
+for(let i=0;i<=6;i++){let y=400-60*i;ctx.fillText(i*10,10,y+8);ctx.fillStyle='#d5e5db';ctx.fillRect(65,y,730,2);ctx.fillStyle='#455f55';ctx.fillText(i*50,55+120*i,440)}ctx.fillText('Days',385,476);
+keys.forEach((k,i)=>{const a=curves[k],col=['#006d52','#995e12','#6450a1'][i];ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();a.forEach((v,t)=>ctx.lineTo(65+12*t,400-6*v));ctx.stroke();document.querySelector('.legend').innerHTML+='<div style="color:'+col+'">'+buttons[i].textContent+'<b>'+a[60]+'%</b></div>'})
+</script></html>
