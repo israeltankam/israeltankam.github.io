@@ -1,104 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JY9TN3L74N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  
-    gtag('config', 'G-JY9TN3L74N');
-  </script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Mini-blog — Israël Tankam</title>
-
-  <!-- Tailwind config same as index to keep identical style -->
-  <script>
-    tailwind = {
-      config: {
-        theme: {
-          extend: {
-            colors: {
-              blue: {
-                50: '#eef6ff',
-                100: '#dbeeff',
-                200: '#b7ddff',
-                400: '#60a5fa',
-                500: '#3b82f6',
-                600: '#2563eb',
-                700: '#1e40af'
-              },
-              indigo: {
-                100: '#eef2ff',
-                500: '#6366f1',
-                600: '#4f46e5',
-                700: '#3730a3',
-                900: '#0f172a'
-              }
-            },
-            boxShadow: {
-              'glow-lg': '0 10px 30px rgba(37,99,235,0.12), 0 6px 20px rgba(99,102,241,0.06)'
-            },
-            backdropBlur: { sm: '4px' }
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Reuse the main stylesheet at repo root -->
-  <link rel="stylesheet" href="../styles.css" />
-
-  <style>
-    /* page-specific tweaks */
-    body { background: linear-gradient(180deg,#eef6ff 0%, #eef2ff 100%); }
-    .topbar { max-width: 980px; margin: 28px auto; padding: 16px; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blog | Israël Tankam Chedjou</title>
+<meta name="description" content="I write about modelling, agriculture, ecology, mathematics and technology, with occasional detours into music and philosophy. Find my articles, research outreach and practical notes here.">
+<link rel="canonical" href="https://israeltankam.github.io/blog/">
+<link rel="alternate" hreflang="en" href="https://israeltankam.github.io/blog/">
+<link rel="alternate" hreflang="fr" href="https://israeltankam.github.io/blog/fr.html">
+<link rel="alternate" hreflang="x-default" href="https://israeltankam.github.io/blog/">
+<link rel="icon" href="../assets/tankam-theme/favicon.png"><link rel="stylesheet" href="../assets/tankam-theme/theme.css"><link rel="stylesheet" href="../assets/tankam-theme/blog.css">
+<script defer src="miniblog.js"></script><script defer src="../assets/tankam-theme/blog.js"></script>
+<noscript><style>.blog-tools,.blog-count,.load-more{display:none}</style></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JY9TN3L74N"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JY9TN3L74N');</script>
 </head>
-
-<body class="min-h-screen text-gray-800">
- <div class="topbar flex justify-center mt-8">
-  <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-blue-100 shadow-glow-lg text-center max-w-2xl w-full">
-    <h1 class="text-3xl font-extrabold gradient-text mb-2">Israël Tankam — The Blog</h1>
-  </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap">
+<nav class="nav"><a class="nav-return" href="https://israeltankam.github.io/">← Home</a><a class="nav-brand" href="../">Israël Tankam Chedjou, PhD</a><div class="nav-actions"><a href="../portfolio/">Portfolio</a><a href="../pub_list/">Publications</a><a href="../cv/">CV</a><div class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="fr.html" lang="fr" >FR</a></div></div></nav>
+<div class="hero blog-hero"><div><h1>The <span>Blog</span></h1><p>I write about modelling, agriculture, ecology, mathematics and technology, with occasional detours into music and philosophy. Find my articles, research outreach and practical notes here.</p><div class="actions"><a class="cta" href="#main">Explore my writing ↓</a><a class="btn secondary" href="https://medium.com/@israeltankam">Medium ↗</a></div></div><div class="hero-art"><img alt="" src="../assets/tankam-theme/blog-art/blog-hero.svg"></div></div>
+</div></header>
+<main id="main" class="wrap blog-main">
+<div class="blog-heading"><h2>Articles &amp; notes</h2><p class="blog-count" id="post-count" aria-live="polite"></p></div>
+<div class="blog-tools" id="blog-filter-panel">
+<div class="blog-filters" id="categories" aria-label="Browse by topic"></div>
+<div class="filter-row">
+<div class="blog-control search-control"><label for="mini-search">Search</label><input id="mini-search" type="search" placeholder="Title, topic, keyword…"></div>
+<div class="blog-control"><label for="source">Publication source</label><select id="source"><option value="">All sources</option></select></div>
+<div class="blog-control"><label for="article-language">Article language</label><select id="article-language"><option value="">All languages</option></select></div>
+<div class="blog-control"><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
+<button class="btn secondary" id="reset" type="button">Reset</button>
 </div>
-
-
-  <main class="max-w-4xl mx-auto px-6 pb-12">
-    <!-- container where miniblog.html will be injected -->
-    <div id="miniblog-container" class="mb-8"></div>
-
-    <footer class="text-center text-sm text-gray-600 mt-10">
-      <p>© 2024–2025 — Israël Tankam </p>
-    </footer>
-  </main>
-
-  <script>
-    // Load miniblog.html (local) and then miniblog.js (local)
-    (async function loadMiniBlogFragment() {
-      const container = document.getElementById('miniblog-container');
-      if (!container) return;
-      try {
-        const res = await fetch('miniblog.html');
-        if (!res.ok) {
-          container.innerHTML = '<p class="text-sm text-red-600">Failed to load mini-blog (miniblog.html).</p>';
-          return;
-        }
-        const html = await res.text();
-        container.innerHTML = html;
-
-        // append the miniblog script so it runs and attaches handlers
-        const s = document.createElement('script');
-        s.src = 'miniblog.js';
-        document.body.appendChild(s);
-      } catch (err) {
-        console.warn('Could not load miniblog fragment', err);
-        container.innerHTML = '<p class="text-sm text-red-600">Could not load mini-blog (see console).</p>';
-      }
-    })();
-  </script>
-</body>
-</html>
+<details class="detailed-tags"><summary id="tag-summary">Detailed tags</summary><div class="tag-options" id="topics"></div></details><div class="active-tags" id="active-tags"></div>
+</div>
+<div class="blog-grid" id="posts"></div>
+<div class="blog-empty" id="empty-state" hidden><p>No articles match your filters.</p><button class="btn secondary" id="empty-reset" type="button">Show all articles</button></div>
+<div class="load-more" id="load-more-section" hidden><span class="muted" id="shown-count"></span><button class="btn secondary" id="load-more" type="button">Load more ↓</button></div>
+<noscript><div class="no-script">Enable JavaScript to display the blog archive or visit my public profiles. <a href="https://medium.com/@israeltankam">Medium ↗</a> · <a href="https://github.com/israeltankam">GitHub ↗</a></div></noscript>
+</main>
+<footer class="wrap footer"><a href="https://israeltankam.github.io/">← Back to homepage</a><span>© 2017–2026 Israël Tankam Chedjou</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
